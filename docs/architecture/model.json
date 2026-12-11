@@ -1,0 +1,2871 @@
+{
+  "_stage": "computed",
+  "projectId": "notesmd-cli",
+  "project": {
+    "id": "notesmd-cli",
+    "title": "NotesMD CLI architecture",
+    "metadata": {
+      "description": "Source-derived semantic architecture at 9e940ac310b5efd28b7a180ad6dc9b7c441f56e0"
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "generated": {
+        "color": "blue"
+      },
+      "legacy": {
+        "color": "ruby"
+      },
+      "owned": {
+        "color": "orange"
+      },
+      "test": {
+        "color": "indigo"
+      },
+      "upstream": {
+        "color": "pink"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "application": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      },
+      "datastore": {
+        "style": {
+          "shape": "cylinder"
+        }
+      },
+      "externalProcess": {
+        "style": {}
+      },
+      "externalService": {
+        "style": {}
+      },
+      "actor": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "entrypoints",
+      "evidence",
+      "ownership",
+      "sourcePaths",
+      "sourceRevision",
+      "state"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourcePaths": [
+          "main.go",
+          "cmd/root.go",
+          "go.mod"
+        ],
+        "ownership": "GitHub identifies a fork of Yakitrak/notesmd-cli. The Cobra/action/Obsidian-adapter architecture is inherited and maintained in this fork; current source adds or retains direct file operations, configurable discovery and machine-readable search. Vendored Go dependencies are distinguished from application code. Historical line-level authorship is not inferred.",
+        "sourceRevision": "9e940ac310b5efd28b7a180ad6dc9b7c441f56e0"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/main.go",
+          "title": "main.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+          "title": "cmd/root.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/go.mod",
+          "title": "go.mod"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Go; Cobra; filesystem/JSON/YAML",
+      "description": {
+        "txt": "A Go command-line application for reading, searching, creating, editing, moving and deleting Markdown notes in Obsidian-compatible vaults. Commands combine direct filesystem operations, JSON vault/default configuration, YAML frontmatter editing, terminal selection, and optional editor or Obsidian URI launch."
+      },
+      "title": "NotesMD CLI",
+      "kind": "repository",
+      "id": "project"
+    },
+    "desktop": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "open-golang OS command",
+      "description": {
+        "txt": "Receives obsidian:// open URIs through the platform URL opener. Direct note writes do not require this process."
+      },
+      "title": "Obsidian desktop and OS URL handler",
+      "kind": "externalProcess",
+      "id": "desktop"
+    },
+    "editor": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "exec.Command argv",
+      "description": {
+        "txt": "Runs the selected EDITOR executable with inherited standard streams and waits for process completion."
+      },
+      "title": "Configured text editor",
+      "kind": "externalProcess",
+      "id": "editor"
+    },
+    "windows": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "cmd.exe /c echo %APPDATA%",
+      "description": {
+        "txt": "In WSL, cmd.exe provides Windows APPDATA so the adapter can locate the Windows Obsidian registry."
+      },
+      "title": "Windows configuration discovery",
+      "kind": "externalProcess",
+      "id": "windows"
+    },
+    "project.tests": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/actions/create_test.go",
+          "pkg/obsidian/note_test.go",
+          "cmd/search_content_test.go"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create_test.go",
+          "title": "pkg/actions/create_test.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note_test.go",
+          "title": "pkg/obsidian/note_test.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content_test.go",
+          "title": "cmd/search_content_test.go"
+        }
+      ],
+      "tags": [
+        "test"
+      ],
+      "technology": "Go testing; testify",
+      "description": {
+        "txt": "Exercises command parsing/output, action orchestration, vault discovery/configuration, file traversal, frontmatter and link behavior using Go tests and interface mocks."
+      },
+      "title": "Regression tests and mocks",
+      "kind": "subsystem",
+      "id": "project.tests"
+    },
+    "project.cli": {
+      "metadata": {
+        "sourcePaths": [
+          "cmd/root.go",
+          "cmd/editor.go",
+          "cmd/search_content.go"
+        ],
+        "entrypoints": [
+          "cmd.Execute",
+          "command init functions"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+          "title": "cmd/root.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/editor.go",
+          "title": "cmd/editor.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content.go",
+          "title": "cmd/search_content.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Cobra; x/term",
+      "description": {
+        "txt": "Registers subcommands/flags, resolves explicit versus configured editor preference, detects interactive terminal output, constructs adapters and reports action errors or output."
+      },
+      "title": "Cobra command surface",
+      "kind": "application",
+      "id": "project.cli"
+    },
+    "project.actions": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/actions/create.go",
+          "pkg/actions/move.go"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+          "title": "pkg/actions/create.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/move.go",
+          "title": "pkg/actions/move.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Go interfaces",
+      "description": {
+        "txt": "Coordinates interfaces for note creation/daily templates, read/print/list, search, move/delete, opening and frontmatter editing."
+      },
+      "title": "Note workflows",
+      "kind": "library",
+      "id": "project.actions"
+    },
+    "project.vault": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/obsidian/vault.go",
+          "pkg/obsidian/note.go"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault.go",
+          "title": "pkg/obsidian/vault.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+          "title": "pkg/obsidian/note.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Go; local filesystem",
+      "description": {
+        "txt": "Owns platform configuration discovery, vault registry/default state, note storage/discovery and the filesystem path policy."
+      },
+      "title": "Vault configuration and filesystem adapters",
+      "kind": "library",
+      "id": "project.vault"
+    },
+    "project.frontmatter": {
+      "metadata": {
+        "sourcePaths": "pkg/frontmatter/frontmatter.go",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/frontmatter/frontmatter.go",
+          "title": "pkg/frontmatter/frontmatter.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "adrg/frontmatter; yaml.v3",
+      "description": {
+        "txt": "Parses frontmatter separately from the body, formats maps, sets/deletes keys, supports explicit boolean and bracketed-list command values, and reconstructs the full Markdown document."
+      },
+      "title": "YAML frontmatter transformation",
+      "kind": "library",
+      "id": "project.frontmatter"
+    },
+    "project.interaction": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/obsidian/fuzzyfinder.go",
+          "pkg/obsidian/uri.go",
+          "pkg/obsidian/utils.go"
+        ],
+        "entrypoints": [
+          "FuzzyFinder.Find",
+          "Uri.Construct",
+          "Uri.Execute",
+          "OpenInEditor"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/fuzzyfinder.go",
+          "title": "pkg/obsidian/fuzzyfinder.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/uri.go",
+          "title": "pkg/obsidian/uri.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/utils.go",
+          "title": "pkg/obsidian/utils.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "fuzzyfinder; open-golang; exec.Command",
+      "description": {
+        "txt": "Adapts go-fuzzyfinder, constructs URL-escaped obsidian URIs and asks the OS to open them, or runs EDITOR (vim fallback) with argument splitting, recognized wait flags and inherited terminal streams."
+      },
+      "title": "Terminal selection and external opening",
+      "kind": "subsystem",
+      "id": "project.interaction"
+    },
+    "project.vendored": {
+      "metadata": {
+        "sourcePaths": [
+          "go.mod",
+          ".goreleaser.yml"
+        ],
+        "ownership": "Third-party Go dependency source copied under vendor; module identities and versions are declared by go.mod/go.sum."
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/go.mod",
+          "title": "go.mod"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/.goreleaser.yml",
+          "title": ".goreleaser.yml"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "technology": "Vendored Go packages",
+      "description": {
+        "txt": "Contains the pinned dependency source selected by go.mod/go.sum: command parsing, terminal UI/encoding, filesystem walking, platform opening, serialization and testing. Release builds explicitly use -mod=vendor; these libraries are dependency implementation, not application-owned vault workflows."
+      },
+      "title": "Vendored Go dependency implementation",
+      "kind": "library",
+      "id": "project.vendored"
+    },
+    "project.engineering": {
+      "metadata": {
+        "sourcePaths": [
+          "Makefile",
+          ".goreleaser.yml",
+          ".github/workflows/ci.yml"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/Makefile",
+          "title": "Makefile"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/.goreleaser.yml",
+          "title": ".goreleaser.yml"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/.github/workflows/ci.yml",
+          "title": ".github/workflows/ci.yml"
+        }
+      ],
+      "tags": [
+        "build"
+      ],
+      "technology": "Go modules; Make; GitHub Actions; GoReleaser",
+      "description": {
+        "txt": "Defines cross-platform binary builds, Go tests/lint/security checks, formatting hooks and GoReleaser packaging. Release configuration retains upstream package-manager destinations and publishes only when invoked by its workflow."
+      },
+      "title": "Build, lint and release configuration",
+      "kind": "subsystem",
+      "id": "project.engineering"
+    },
+    "project.actions.mutations": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/actions/create.go",
+          "pkg/actions/daily.go",
+          "pkg/actions/move.go"
+        ],
+        "entrypoints": [
+          "CreateNote",
+          "DailyNote",
+          "MoveNote",
+          "DeleteNote"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+          "title": "pkg/actions/create.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/daily.go",
+          "title": "pkg/actions/daily.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/move.go",
+          "title": "pkg/actions/move.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Filesystem writes; NoteManager",
+      "description": {
+        "txt": "Resolves vault defaults and paths; validates destination paths; creates parent directories; applies append/overwrite semantics; builds daily filenames from configured date formats/templates; moves or removes notes and updates links after a move."
+      },
+      "title": "Create, daily, move and delete workflows",
+      "kind": "subsystem",
+      "id": "project.actions.mutations"
+    },
+    "project.actions.discovery": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/actions/search_content.go",
+          "pkg/actions/print.go",
+          "pkg/actions/search.go"
+        ],
+        "entrypoints": [
+          "SearchNotesContentWithOptions",
+          "PrintNote",
+          "SearchNotes",
+          "ListEntries"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search_content.go",
+          "title": "pkg/actions/search_content.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/print.go",
+          "title": "pkg/actions/print.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search.go",
+          "title": "pkg/actions/search.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "NoteManager; FuzzyFinderManager; JSON/stdout",
+      "description": {
+        "txt": "Prints note contents and optional linked mentions, lists directory entries, searches note names or content, and chooses interactive fuzzy selection versus text/JSON output with optional pagination."
+      },
+      "title": "Read, search and output workflows",
+      "kind": "subsystem",
+      "id": "project.actions.discovery"
+    },
+    "project.actions.frontmatter_ops": {
+      "metadata": {
+        "sourcePaths": "pkg/actions/frontmatter.go",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/frontmatter.go",
+          "title": "pkg/actions/frontmatter.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Go calls; YAML",
+      "description": {
+        "txt": "Loads a note, selects print/edit/delete operation, delegates YAML manipulation to the frontmatter library and writes the reconstructed note via NoteManager."
+      },
+      "title": "Frontmatter workflow",
+      "kind": "subsystem",
+      "id": "project.actions.frontmatter_ops"
+    },
+    "project.vault.registry": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/obsidian/vault_registry.go",
+          "pkg/obsidian/vault_default_name.go",
+          "pkg/config/obsidian_path.go"
+        ],
+        "state": "CLI configuration JSON and Obsidian vault registry JSON are separate persistent stores; registry removal also clears a matching CLI default.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault_registry.go",
+          "title": "pkg/obsidian/vault_registry.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault_default_name.go",
+          "title": "pkg/obsidian/vault_default_name.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/config/obsidian_path.go",
+          "title": "pkg/config/obsidian_path.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "JSON; OS configuration dirs; WSL cmd.exe",
+      "description": {
+        "txt": "Resolves absolute vault paths directly or names through Obsidian JSON; lists/adds/removes registered vaults; persists default vault/open mode; locates native, Flatpak, Snap and WSL configuration and translates Windows mount paths."
+      },
+      "title": "Vault/default registry and platform location",
+      "kind": "subsystem",
+      "id": "project.vault.registry"
+    },
+    "project.vault.storage": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/obsidian/note.go",
+          "pkg/obsidian/list.go"
+        ],
+        "state": "Markdown files in caller-selected vaults; searches assemble transient result slices.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+          "title": "pkg/obsidian/note.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/list.go",
+          "title": "pkg/obsidian/list.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Go filesystem; godirwalk",
+      "description": {
+        "txt": "Reads/writes note contents, renames/removes files, walks read-only discovery with symlink-following godirwalk, searches filename/content snippets, and finds backlinks sorted by modification time. Read-only listing/search filters hidden directories and Obsidian exclusion rules. Mutation traversals use standard filepath walking."
+      },
+      "title": "Note storage and discovery",
+      "kind": "subsystem",
+      "id": "project.vault.storage"
+    },
+    "project.vault.policy": {
+      "metadata": {
+        "sourcePaths": [
+          "pkg/obsidian/path_validation.go",
+          "pkg/obsidian/config.go",
+          "pkg/obsidian/utils.go"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/path_validation.go",
+          "title": "pkg/obsidian/path_validation.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/config.go",
+          "title": "pkg/obsidian/config.go"
+        },
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/utils.go",
+          "title": "pkg/obsidian/utils.go"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "filepath; JSON; string transformations",
+      "description": {
+        "txt": "Validates relative paths by cleaned absolute prefix containment, reads per-vault default-folder/daily/exclusion settings, normalizes suffixes and separators, builds wikilink/Markdown replacements and backlink patterns, and evaluates ignore patterns."
+      },
+      "title": "Path, note naming and link rules",
+      "kind": "subsystem",
+      "id": "project.vault.policy"
+    }
+  },
+  "relations": {
+    "1x03gf8": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/create.go",
+          "title": "cmd/create.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "cmd/create.go",
+          "cmd/daily.go",
+          "cmd/move.go",
+          "cmd/delete.go"
+        ]
+      },
+      "technology": "action calls",
+      "source": {
+        "model": "project.cli"
+      },
+      "target": {
+        "model": "project.actions.mutations"
+      },
+      "id": "1x03gf8",
+      "title": "Executes note write workflows"
+    },
+    "f9yr65": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content.go",
+          "title": "cmd/search_content.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "cmd/search_content.go",
+          "cmd/print.go",
+          "cmd/list.go"
+        ]
+      },
+      "technology": "action calls",
+      "source": {
+        "model": "project.cli"
+      },
+      "target": {
+        "model": "project.actions.discovery"
+      },
+      "id": "f9yr65",
+      "title": "Executes read and search workflows"
+    },
+    "b5ja8d": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/frontmatter.go",
+          "title": "cmd/frontmatter.go"
+        }
+      ],
+      "metadata": {
+        "evidence": "cmd/frontmatter.go"
+      },
+      "technology": "actions.Frontmatter",
+      "source": {
+        "model": "project.cli"
+      },
+      "target": {
+        "model": "project.actions.frontmatter_ops"
+      },
+      "id": "b5ja8d",
+      "title": "Dispatches frontmatter operations"
+    },
+    "ayqr2f": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/add_vault.go",
+          "title": "cmd/add_vault.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "cmd/add_vault.go",
+          "cmd/remove_vault.go",
+          "cmd/set_default.go"
+        ]
+      },
+      "technology": "Obsidian adapter calls",
+      "source": {
+        "model": "project.cli"
+      },
+      "target": {
+        "model": "project.vault.registry"
+      },
+      "id": "ayqr2f",
+      "title": "Manages vault registry and defaults"
+    },
+    "1nbtui7": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+          "title": "pkg/actions/create.go:CreateNote"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/actions/create.go:CreateNote"
+      },
+      "technology": "VaultManager",
+      "source": {
+        "model": "project.actions.mutations"
+      },
+      "target": {
+        "model": "project.vault.registry"
+      },
+      "id": "1nbtui7",
+      "title": "Resolves active vault and defaults"
+    },
+    "1enudrv": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+          "title": "pkg/actions/create.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "pkg/actions/create.go",
+          "pkg/actions/daily.go",
+          "pkg/actions/move.go"
+        ]
+      },
+      "technology": "ValidatePath; configuration helpers",
+      "source": {
+        "model": "project.actions.mutations"
+      },
+      "target": {
+        "model": "project.vault.policy"
+      },
+      "id": "1enudrv",
+      "title": "Validates note paths and applies vault settings"
+    },
+    "10i3uai": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/move.go",
+          "title": "pkg/actions/move.go:MoveNote"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "pkg/actions/move.go:MoveNote",
+          "pkg/actions/delete.go:DeleteNote"
+        ]
+      },
+      "technology": "NoteManager",
+      "source": {
+        "model": "project.actions.mutations"
+      },
+      "target": {
+        "model": "project.vault.storage"
+      },
+      "id": "10i3uai",
+      "title": "Moves/deletes notes and rewrites links"
+    },
+    "1u08l9v": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search_content.go",
+          "title": "pkg/actions/search_content.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "pkg/actions/search_content.go",
+          "pkg/actions/print.go"
+        ]
+      },
+      "technology": "NoteManager",
+      "source": {
+        "model": "project.actions.discovery"
+      },
+      "target": {
+        "model": "project.vault.storage"
+      },
+      "id": "1u08l9v",
+      "title": "Loads notes, snippets and backlinks"
+    },
+    "3af287": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search.go",
+          "title": "pkg/actions/search.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "pkg/actions/search.go",
+          "pkg/actions/search_content.go"
+        ]
+      },
+      "technology": "FuzzyFinderManager; UriManager",
+      "source": {
+        "model": "project.actions.discovery"
+      },
+      "target": {
+        "model": "project.interaction"
+      },
+      "id": "3af287",
+      "title": "Selects a match and opens it when interactive"
+    },
+    "dbxqxx": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/frontmatter.go",
+          "title": "pkg/actions/frontmatter.go"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/actions/frontmatter.go"
+      },
+      "technology": "Parse/Format/SetKey/DeleteKey",
+      "source": {
+        "model": "project.actions.frontmatter_ops"
+      },
+      "target": {
+        "model": "project.frontmatter"
+      },
+      "id": "dbxqxx",
+      "title": "Parses and reconstructs YAML metadata"
+    },
+    "ygurcl": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/frontmatter.go",
+          "title": "pkg/actions/frontmatter.go:handleEdit and handleDelete"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/actions/frontmatter.go:handleEdit and handleDelete"
+      },
+      "technology": "NoteManager.SetContents",
+      "source": {
+        "model": "project.actions.frontmatter_ops"
+      },
+      "target": {
+        "model": "project.vault.storage"
+      },
+      "id": "ygurcl",
+      "title": "Persists reconstructed note"
+    },
+    "msm4zu": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+          "title": "pkg/obsidian/note.go:UpdateLinks and FindBacklinks"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/obsidian/note.go:UpdateLinks and FindBacklinks"
+      },
+      "technology": "GenerateLinkReplacements; ExcludedPaths",
+      "source": {
+        "model": "project.vault.storage"
+      },
+      "target": {
+        "model": "project.vault.policy"
+      },
+      "id": "msm4zu",
+      "title": "Applies exclusion and link transformations"
+    },
+    "1ariwz": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/uri.go",
+          "title": "pkg/obsidian/uri.go:Execute"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/obsidian/uri.go:Execute"
+      },
+      "technology": "open.Run",
+      "source": {
+        "model": "project.interaction"
+      },
+      "target": {
+        "model": "desktop"
+      },
+      "id": "1ariwz",
+      "title": "Opens constructed note URI"
+    },
+    "9hrvzl": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/utils.go",
+          "title": "pkg/obsidian/utils.go:OpenInEditor"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/obsidian/utils.go:OpenInEditor"
+      },
+      "technology": "exec.Command",
+      "source": {
+        "model": "project.interaction"
+      },
+      "target": {
+        "model": "editor"
+      },
+      "id": "9hrvzl",
+      "title": "Launches configured editor process"
+    },
+    "y7t86z": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/config/obsidian_path.go",
+          "title": "pkg/config/obsidian_path.go:resolveWslCandidates"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/config/obsidian_path.go:resolveWslCandidates"
+      },
+      "technology": "ExecCommand",
+      "source": {
+        "model": "project.vault.registry"
+      },
+      "target": {
+        "model": "windows"
+      },
+      "id": "y7t86z",
+      "title": "Obtains Windows APPDATA in WSL"
+    },
+    "lcgtoc": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+          "title": "cmd/root.go"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "cmd/root.go",
+          "cmd/search_content.go"
+        ]
+      },
+      "technology": "Go imports",
+      "source": {
+        "model": "project.cli"
+      },
+      "target": {
+        "model": "project.vendored"
+      },
+      "id": "lcgtoc",
+      "title": "Uses command framework and terminal detection"
+    },
+    "t8d1tp": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+          "title": "pkg/obsidian/note.go:walkReadOnly"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/obsidian/note.go:walkReadOnly"
+      },
+      "technology": "godirwalk.Walk",
+      "source": {
+        "model": "project.vault.storage"
+      },
+      "target": {
+        "model": "project.vendored"
+      },
+      "id": "t8d1tp",
+      "title": "Uses symlink-following read-only walker"
+    },
+    "voqap7": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/frontmatter/frontmatter.go",
+          "title": "pkg/frontmatter/frontmatter.go"
+        }
+      ],
+      "metadata": {
+        "evidence": "pkg/frontmatter/frontmatter.go"
+      },
+      "technology": "Go imports",
+      "source": {
+        "model": "project.frontmatter"
+      },
+      "target": {
+        "model": "project.vendored"
+      },
+      "id": "voqap7",
+      "title": "Delegates YAML/frontmatter parsing"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Repository and external boundaries",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1ya3gel",
+          "parent": null,
+          "source": "project",
+          "target": "desktop",
+          "label": "Opens constructed note URI",
+          "relations": [
+            "1ariwz"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "open.Run"
+        },
+        {
+          "id": "1sflv8e",
+          "parent": null,
+          "source": "project",
+          "target": "editor",
+          "label": "Launches configured editor process",
+          "relations": [
+            "9hrvzl"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "exec.Command"
+        },
+        {
+          "id": "14uusrk",
+          "parent": null,
+          "source": "project",
+          "target": "windows",
+          "label": "Obtains Windows APPDATA in WSL",
+          "relations": [
+            "y7t86z"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "ExecCommand"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1ya3gel",
+            "1sflv8e",
+            "14uusrk"
+          ],
+          "title": "NotesMD CLI",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "A Go command-line application for reading, searching, creating, editing, moving and deleting Markdown notes in Obsidian-compatible vaults. Commands combine direct filesystem operations, JSON vault/default configuration, YAML frontmatter editing, terminal selection, and optional editor or Obsidian URI launch."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "main.go",
+              "cmd/root.go",
+              "go.mod"
+            ],
+            "ownership": "GitHub identifies a fork of Yakitrak/notesmd-cli. The Cobra/action/Obsidian-adapter architecture is inherited and maintained in this fork; current source adds or retains direct file operations, configurable discovery and machine-readable search. Vendored Go dependencies are distinguished from application code. Historical line-level authorship is not inferred.",
+            "sourceRevision": "9e940ac310b5efd28b7a180ad6dc9b7c441f56e0"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/main.go",
+              "title": "main.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+              "title": "cmd/root.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/go.mod",
+              "title": "go.mod"
+            }
+          ],
+          "technology": "Go; Cobra; filesystem/JSON/YAML",
+          "kind": "repository",
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "desktop",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1ya3gel"
+          ],
+          "outEdges": [],
+          "title": "Obsidian desktop and OS URL handler",
+          "modelRef": "desktop",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Receives obsidian:// open URIs through the platform URL opener. Direct note writes do not require this process."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "open-golang OS command",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "editor",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1sflv8e"
+          ],
+          "outEdges": [],
+          "title": "Configured text editor",
+          "modelRef": "editor",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Runs the selected EDITOR executable with inherited standard streams and waits for process completion."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "exec.Command argv",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "windows",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "14uusrk"
+          ],
+          "outEdges": [],
+          "title": "Windows configuration discovery",
+          "modelRef": "windows",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "In WSL, cmd.exe provides Windows APPDATA so the adapter can locate the Windows Obsidian registry."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "cmd.exe /c echo %APPDATA%",
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "HmPdosYPT6yFc0kMUbROLJuk6yLBvNYokpbMz-GtJEQ"
+    },
+    "subsystems": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Major subsystems",
+      "id": "subsystems",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1gcg8ht",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.actions",
+          "label": "[...]",
+          "relations": [
+            "1x03gf8",
+            "f9yr65",
+            "b5ja8d"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "12qx46u",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.vault",
+          "label": "Manages vault registry and defaults",
+          "relations": [
+            "ayqr2f"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Obsidian adapter calls"
+        },
+        {
+          "id": "1a49gfx",
+          "parent": null,
+          "source": "project.actions",
+          "target": "project.vault",
+          "label": "[...]",
+          "relations": [
+            "1nbtui7",
+            "1enudrv",
+            "10i3uai",
+            "1u08l9v",
+            "ygurcl"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "i4xnod",
+          "parent": null,
+          "source": "project.actions",
+          "target": "project.frontmatter",
+          "label": "Parses and reconstructs YAML metadata",
+          "relations": [
+            "dbxqxx"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Parse/Format/SetKey/DeleteKey"
+        },
+        {
+          "id": "u4ta65",
+          "parent": null,
+          "source": "project.actions",
+          "target": "project.interaction",
+          "label": "Selects a match and opens it when interactive",
+          "relations": [
+            "3af287"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "FuzzyFinderManager; UriManager"
+        },
+        {
+          "id": "47pqqx",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.vendored",
+          "label": "Uses command framework and terminal detection",
+          "relations": [
+            "lcgtoc"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Go imports"
+        },
+        {
+          "id": "5eojrp",
+          "parent": null,
+          "source": "project.vault",
+          "target": "project.vendored",
+          "label": "Uses symlink-following read-only walker",
+          "relations": [
+            "t8d1tp"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "godirwalk.Walk"
+        },
+        {
+          "id": "tico6t",
+          "parent": null,
+          "source": "project.frontmatter",
+          "target": "project.vendored",
+          "label": "Delegates YAML/frontmatter parsing",
+          "relations": [
+            "voqap7"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Go imports"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.tests",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Regression tests and mocks",
+          "modelRef": "project.tests",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Exercises command parsing/output, action orchestration, vault discovery/configuration, file traversal, frontmatter and link behavior using Go tests and interface mocks."
+          },
+          "tags": [
+            "test"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/actions/create_test.go",
+              "pkg/obsidian/note_test.go",
+              "cmd/search_content_test.go"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create_test.go",
+              "title": "pkg/actions/create_test.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note_test.go",
+              "title": "pkg/obsidian/note_test.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content_test.go",
+              "title": "cmd/search_content_test.go"
+            }
+          ],
+          "technology": "Go testing; testify",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.cli",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1gcg8ht",
+            "12qx46u",
+            "47pqqx"
+          ],
+          "title": "Cobra command surface",
+          "modelRef": "project.cli",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Registers subcommands/flags, resolves explicit versus configured editor preference, detects interactive terminal output, constructs adapters and reports action errors or output."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "cmd/root.go",
+              "cmd/editor.go",
+              "cmd/search_content.go"
+            ],
+            "entrypoints": [
+              "cmd.Execute",
+              "command init functions"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+              "title": "cmd/root.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/editor.go",
+              "title": "cmd/editor.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content.go",
+              "title": "cmd/search_content.go"
+            }
+          ],
+          "technology": "Cobra; x/term",
+          "kind": "application"
+        },
+        {
+          "id": "project.actions",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1gcg8ht"
+          ],
+          "outEdges": [
+            "1a49gfx",
+            "i4xnod",
+            "u4ta65"
+          ],
+          "title": "Note workflows",
+          "modelRef": "project.actions",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Coordinates interfaces for note creation/daily templates, read/print/list, search, move/delete, opening and frontmatter editing."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/actions/create.go",
+              "pkg/actions/move.go"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+              "title": "pkg/actions/create.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/move.go",
+              "title": "pkg/actions/move.go"
+            }
+          ],
+          "technology": "Go interfaces",
+          "kind": "library",
+          "navigateTo": "noteflow"
+        },
+        {
+          "id": "project.vault",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "12qx46u",
+            "1a49gfx"
+          ],
+          "outEdges": [
+            "5eojrp"
+          ],
+          "title": "Vault configuration and filesystem adapters",
+          "modelRef": "project.vault",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns platform configuration discovery, vault registry/default state, note storage/discovery and the filesystem path policy."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/vault.go",
+              "pkg/obsidian/note.go"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault.go",
+              "title": "pkg/obsidian/vault.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+              "title": "pkg/obsidian/note.go"
+            }
+          ],
+          "technology": "Go; local filesystem",
+          "kind": "library"
+        },
+        {
+          "id": "project.frontmatter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "i4xnod"
+          ],
+          "outEdges": [
+            "tico6t"
+          ],
+          "title": "YAML frontmatter transformation",
+          "modelRef": "project.frontmatter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parses frontmatter separately from the body, formats maps, sets/deletes keys, supports explicit boolean and bracketed-list command values, and reconstructs the full Markdown document."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "pkg/frontmatter/frontmatter.go",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/frontmatter/frontmatter.go",
+              "title": "pkg/frontmatter/frontmatter.go"
+            }
+          ],
+          "technology": "adrg/frontmatter; yaml.v3",
+          "kind": "library"
+        },
+        {
+          "id": "project.interaction",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "u4ta65"
+          ],
+          "outEdges": [],
+          "title": "Terminal selection and external opening",
+          "modelRef": "project.interaction",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Adapts go-fuzzyfinder, constructs URL-escaped obsidian URIs and asks the OS to open them, or runs EDITOR (vim fallback) with argument splitting, recognized wait flags and inherited terminal streams."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/fuzzyfinder.go",
+              "pkg/obsidian/uri.go",
+              "pkg/obsidian/utils.go"
+            ],
+            "entrypoints": [
+              "FuzzyFinder.Find",
+              "Uri.Construct",
+              "Uri.Execute",
+              "OpenInEditor"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/fuzzyfinder.go",
+              "title": "pkg/obsidian/fuzzyfinder.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/uri.go",
+              "title": "pkg/obsidian/uri.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/utils.go",
+              "title": "pkg/obsidian/utils.go"
+            }
+          ],
+          "technology": "fuzzyfinder; open-golang; exec.Command",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vendored",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "47pqqx",
+            "5eojrp",
+            "tico6t"
+          ],
+          "outEdges": [],
+          "title": "Vendored Go dependency implementation",
+          "modelRef": "project.vendored",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Contains the pinned dependency source selected by go.mod/go.sum: command parsing, terminal UI/encoding, filesystem walking, platform opening, serialization and testing. Release builds explicitly use -mod=vendor; these libraries are dependency implementation, not application-owned vault workflows."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "go.mod",
+              ".goreleaser.yml"
+            ],
+            "ownership": "Third-party Go dependency source copied under vendor; module identities and versions are declared by go.mod/go.sum."
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/go.mod",
+              "title": "go.mod"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/.goreleaser.yml",
+              "title": ".goreleaser.yml"
+            }
+          ],
+          "technology": "Vendored Go packages",
+          "kind": "library"
+        },
+        {
+          "id": "project.engineering",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Build, lint and release configuration",
+          "modelRef": "project.engineering",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Defines cross-platform binary builds, Go tests/lint/security checks, formatting hooks and GoReleaser packaging. Release configuration retains upstream package-manager destinations and publishes only when invoked by its workflow."
+          },
+          "tags": [
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "Makefile",
+              ".goreleaser.yml",
+              ".github/workflows/ci.yml"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/Makefile",
+              "title": "Makefile"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/.goreleaser.yml",
+              "title": ".goreleaser.yml"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/.github/workflows/ci.yml",
+              "title": ".github/workflows/ci.yml"
+            }
+          ],
+          "technology": "Go modules; Make; GitHub Actions; GoReleaser",
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "rXDbJnGDKXQVrHTYjzC3F9u3BIcB6GFz8HoAFsFyeoE"
+    },
+    "noteflow": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.actions",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Note workflow and storage interfaces",
+      "id": "noteflow",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "vxux4d",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.actions.mutations",
+          "label": "Executes note write workflows",
+          "relations": [
+            "1x03gf8"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "action calls"
+        },
+        {
+          "id": "1o2qbr9",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.actions.discovery",
+          "label": "Executes read and search workflows",
+          "relations": [
+            "f9yr65"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "action calls"
+        },
+        {
+          "id": "172j6yu",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.actions.frontmatter_ops",
+          "label": "Dispatches frontmatter operations",
+          "relations": [
+            "b5ja8d"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "actions.Frontmatter"
+        },
+        {
+          "id": "7dgxxp",
+          "parent": null,
+          "source": "project.cli",
+          "target": "project.vault.registry",
+          "label": "Manages vault registry and defaults",
+          "relations": [
+            "ayqr2f"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Obsidian adapter calls"
+        },
+        {
+          "id": "1qt0422",
+          "parent": null,
+          "source": "project.actions.mutations",
+          "target": "project.vault.registry",
+          "label": "Resolves active vault and defaults",
+          "relations": [
+            "1nbtui7"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "VaultManager"
+        },
+        {
+          "id": "raa2hy",
+          "parent": null,
+          "source": "project.actions.mutations",
+          "target": "project.vault.storage",
+          "label": "Moves/deletes notes and rewrites links",
+          "relations": [
+            "10i3uai"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "NoteManager"
+        },
+        {
+          "id": "1j3dr66",
+          "parent": null,
+          "source": "project.actions.discovery",
+          "target": "project.vault.storage",
+          "label": "Loads notes, snippets and backlinks",
+          "relations": [
+            "1u08l9v"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "NoteManager"
+        },
+        {
+          "id": "1jige31",
+          "parent": null,
+          "source": "project.actions.frontmatter_ops",
+          "target": "project.vault.storage",
+          "label": "Persists reconstructed note",
+          "relations": [
+            "ygurcl"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "NoteManager.SetContents"
+        },
+        {
+          "id": "takdrz",
+          "parent": null,
+          "source": "project.actions.mutations",
+          "target": "project.vault.policy",
+          "label": "Validates note paths and applies vault settings",
+          "relations": [
+            "1enudrv"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "ValidatePath; configuration helpers"
+        },
+        {
+          "id": "eq8pw3",
+          "parent": null,
+          "source": "project.vault.storage",
+          "target": "project.vault.policy",
+          "label": "Applies exclusion and link transformations",
+          "relations": [
+            "msm4zu"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "GenerateLinkReplacements; ExcludedPaths"
+        },
+        {
+          "id": "1fcem1m",
+          "parent": null,
+          "source": "project.actions.frontmatter_ops",
+          "target": "project.frontmatter",
+          "label": "Parses and reconstructs YAML metadata",
+          "relations": [
+            "dbxqxx"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Parse/Format/SetKey/DeleteKey"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.cli",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "vxux4d",
+            "1o2qbr9",
+            "172j6yu",
+            "7dgxxp"
+          ],
+          "title": "Cobra command surface",
+          "modelRef": "project.cli",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Registers subcommands/flags, resolves explicit versus configured editor preference, detects interactive terminal output, constructs adapters and reports action errors or output."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "cmd/root.go",
+              "cmd/editor.go",
+              "cmd/search_content.go"
+            ],
+            "entrypoints": [
+              "cmd.Execute",
+              "command init functions"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+              "title": "cmd/root.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/editor.go",
+              "title": "cmd/editor.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content.go",
+              "title": "cmd/search_content.go"
+            }
+          ],
+          "technology": "Cobra; x/term",
+          "kind": "application"
+        },
+        {
+          "id": "project.actions.mutations",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "vxux4d"
+          ],
+          "outEdges": [
+            "1qt0422",
+            "raa2hy",
+            "takdrz"
+          ],
+          "title": "Create, daily, move and delete workflows",
+          "modelRef": "project.actions.mutations",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Resolves vault defaults and paths; validates destination paths; creates parent directories; applies append/overwrite semantics; builds daily filenames from configured date formats/templates; moves or removes notes and updates links after a move."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/actions/create.go",
+              "pkg/actions/daily.go",
+              "pkg/actions/move.go"
+            ],
+            "entrypoints": [
+              "CreateNote",
+              "DailyNote",
+              "MoveNote",
+              "DeleteNote"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+              "title": "pkg/actions/create.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/daily.go",
+              "title": "pkg/actions/daily.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/move.go",
+              "title": "pkg/actions/move.go"
+            }
+          ],
+          "technology": "Filesystem writes; NoteManager",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.actions.discovery",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1o2qbr9"
+          ],
+          "outEdges": [
+            "1j3dr66"
+          ],
+          "title": "Read, search and output workflows",
+          "modelRef": "project.actions.discovery",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Prints note contents and optional linked mentions, lists directory entries, searches note names or content, and chooses interactive fuzzy selection versus text/JSON output with optional pagination."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/actions/search_content.go",
+              "pkg/actions/print.go",
+              "pkg/actions/search.go"
+            ],
+            "entrypoints": [
+              "SearchNotesContentWithOptions",
+              "PrintNote",
+              "SearchNotes",
+              "ListEntries"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search_content.go",
+              "title": "pkg/actions/search_content.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/print.go",
+              "title": "pkg/actions/print.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search.go",
+              "title": "pkg/actions/search.go"
+            }
+          ],
+          "technology": "NoteManager; FuzzyFinderManager; JSON/stdout",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.actions.frontmatter_ops",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "172j6yu"
+          ],
+          "outEdges": [
+            "1jige31",
+            "1fcem1m"
+          ],
+          "title": "Frontmatter workflow",
+          "modelRef": "project.actions.frontmatter_ops",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Loads a note, selects print/edit/delete operation, delegates YAML manipulation to the frontmatter library and writes the reconstructed note via NoteManager."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "pkg/actions/frontmatter.go",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/frontmatter.go",
+              "title": "pkg/actions/frontmatter.go"
+            }
+          ],
+          "technology": "Go calls; YAML",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vault.registry",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "7dgxxp",
+            "1qt0422"
+          ],
+          "outEdges": [],
+          "title": "Vault/default registry and platform location",
+          "modelRef": "project.vault.registry",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Resolves absolute vault paths directly or names through Obsidian JSON; lists/adds/removes registered vaults; persists default vault/open mode; locates native, Flatpak, Snap and WSL configuration and translates Windows mount paths."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/vault_registry.go",
+              "pkg/obsidian/vault_default_name.go",
+              "pkg/config/obsidian_path.go"
+            ],
+            "state": "CLI configuration JSON and Obsidian vault registry JSON are separate persistent stores; registry removal also clears a matching CLI default.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault_registry.go",
+              "title": "pkg/obsidian/vault_registry.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault_default_name.go",
+              "title": "pkg/obsidian/vault_default_name.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/config/obsidian_path.go",
+              "title": "pkg/config/obsidian_path.go"
+            }
+          ],
+          "technology": "JSON; OS configuration dirs; WSL cmd.exe",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vault.storage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "raa2hy",
+            "1j3dr66",
+            "1jige31"
+          ],
+          "outEdges": [
+            "eq8pw3"
+          ],
+          "title": "Note storage and discovery",
+          "modelRef": "project.vault.storage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Reads/writes note contents, renames/removes files, walks read-only discovery with symlink-following godirwalk, searches filename/content snippets, and finds backlinks sorted by modification time. Read-only listing/search filters hidden directories and Obsidian exclusion rules. Mutation traversals use standard filepath walking."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/note.go",
+              "pkg/obsidian/list.go"
+            ],
+            "state": "Markdown files in caller-selected vaults; searches assemble transient result slices.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+              "title": "pkg/obsidian/note.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/list.go",
+              "title": "pkg/obsidian/list.go"
+            }
+          ],
+          "technology": "Go filesystem; godirwalk",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.frontmatter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1fcem1m"
+          ],
+          "outEdges": [],
+          "title": "YAML frontmatter transformation",
+          "modelRef": "project.frontmatter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parses frontmatter separately from the body, formats maps, sets/deletes keys, supports explicit boolean and bracketed-list command values, and reconstructs the full Markdown document."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "pkg/frontmatter/frontmatter.go",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/frontmatter/frontmatter.go",
+              "title": "pkg/frontmatter/frontmatter.go"
+            }
+          ],
+          "technology": "adrg/frontmatter; yaml.v3",
+          "kind": "library"
+        },
+        {
+          "id": "project.vault.policy",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "takdrz",
+            "eq8pw3"
+          ],
+          "outEdges": [],
+          "title": "Path, note naming and link rules",
+          "modelRef": "project.vault.policy",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Validates relative paths by cleaned absolute prefix containment, reads per-vault default-folder/daily/exclusion settings, normalizes suffixes and separators, builds wikilink/Markdown replacements and backlink patterns, and evaluates ignore patterns."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/path_validation.go",
+              "pkg/obsidian/config.go",
+              "pkg/obsidian/utils.go"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/path_validation.go",
+              "title": "pkg/obsidian/path_validation.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/config.go",
+              "title": "pkg/obsidian/config.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/utils.go",
+              "title": "pkg/obsidian/utils.go"
+            }
+          ],
+          "technology": "filepath; JSON; string transformations",
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "_LN45lqCw-EQVvbNTiQklLR_btxhT_Jd1ABQ2r1995c"
+    },
+    "opening": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Terminal and desktop process boundaries",
+      "id": "opening",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1o2qbr9",
+          "parent": "project",
+          "source": "project.cli",
+          "target": "project.actions.discovery",
+          "label": "Executes read and search workflows",
+          "relations": [
+            "f9yr65"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "action calls"
+        },
+        {
+          "id": "1p1r35l",
+          "parent": "project",
+          "source": "project.actions.discovery",
+          "target": "project.interaction",
+          "label": "Selects a match and opens it when interactive",
+          "relations": [
+            "3af287"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "FuzzyFinderManager; UriManager"
+        },
+        {
+          "id": "1stncqh",
+          "parent": null,
+          "source": "project.interaction",
+          "target": "desktop",
+          "label": "Opens constructed note URI",
+          "relations": [
+            "1ariwz"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "open.Run"
+        },
+        {
+          "id": "lwuaga",
+          "parent": null,
+          "source": "project.interaction",
+          "target": "editor",
+          "label": "Launches configured editor process",
+          "relations": [
+            "9hrvzl"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "exec.Command"
+        },
+        {
+          "id": "7dgxxp",
+          "parent": "project",
+          "source": "project.cli",
+          "target": "project.vault.registry",
+          "label": "Manages vault registry and defaults",
+          "relations": [
+            "ayqr2f"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Obsidian adapter calls"
+        },
+        {
+          "id": "y4s87j",
+          "parent": null,
+          "source": "project.vault.registry",
+          "target": "windows",
+          "label": "Obtains Windows APPDATA in WSL",
+          "relations": [
+            "y7t86z"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "ExecCommand"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.cli",
+            "project.actions",
+            "project.vault",
+            "project.interaction"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "1stncqh",
+            "lwuaga",
+            "y4s87j"
+          ],
+          "title": "NotesMD CLI",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "A Go command-line application for reading, searching, creating, editing, moving and deleting Markdown notes in Obsidian-compatible vaults. Commands combine direct filesystem operations, JSON vault/default configuration, YAML frontmatter editing, terminal selection, and optional editor or Obsidian URI launch."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "main.go",
+              "cmd/root.go",
+              "go.mod"
+            ],
+            "ownership": "GitHub identifies a fork of Yakitrak/notesmd-cli. The Cobra/action/Obsidian-adapter architecture is inherited and maintained in this fork; current source adds or retains direct file operations, configurable discovery and machine-readable search. Vendored Go dependencies are distinguished from application code. Historical line-level authorship is not inferred.",
+            "sourceRevision": "9e940ac310b5efd28b7a180ad6dc9b7c441f56e0"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/main.go",
+              "title": "main.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+              "title": "cmd/root.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/go.mod",
+              "title": "go.mod"
+            }
+          ],
+          "technology": "Go; Cobra; filesystem/JSON/YAML",
+          "kind": "repository",
+          "depth": 2,
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "project.cli",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1o2qbr9",
+            "7dgxxp"
+          ],
+          "title": "Cobra command surface",
+          "modelRef": "project.cli",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Registers subcommands/flags, resolves explicit versus configured editor preference, detects interactive terminal output, constructs adapters and reports action errors or output."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "cmd/root.go",
+              "cmd/editor.go",
+              "cmd/search_content.go"
+            ],
+            "entrypoints": [
+              "cmd.Execute",
+              "command init functions"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/root.go",
+              "title": "cmd/root.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/editor.go",
+              "title": "cmd/editor.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/cmd/search_content.go",
+              "title": "cmd/search_content.go"
+            }
+          ],
+          "technology": "Cobra; x/term",
+          "kind": "application"
+        },
+        {
+          "id": "project.actions",
+          "parent": "project",
+          "level": 1,
+          "children": [
+            "project.actions.discovery"
+          ],
+          "inEdges": [
+            "1o2qbr9"
+          ],
+          "outEdges": [
+            "1p1r35l"
+          ],
+          "title": "Note workflows",
+          "modelRef": "project.actions",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Coordinates interfaces for note creation/daily templates, read/print/list, search, move/delete, opening and frontmatter editing."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/actions/create.go",
+              "pkg/actions/move.go"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/create.go",
+              "title": "pkg/actions/create.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/move.go",
+              "title": "pkg/actions/move.go"
+            }
+          ],
+          "technology": "Go interfaces",
+          "kind": "library",
+          "depth": 1,
+          "navigateTo": "noteflow"
+        },
+        {
+          "id": "project.vault",
+          "parent": "project",
+          "level": 1,
+          "children": [
+            "project.vault.registry"
+          ],
+          "inEdges": [
+            "7dgxxp"
+          ],
+          "outEdges": [
+            "y4s87j"
+          ],
+          "title": "Vault configuration and filesystem adapters",
+          "modelRef": "project.vault",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns platform configuration discovery, vault registry/default state, note storage/discovery and the filesystem path policy."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/vault.go",
+              "pkg/obsidian/note.go"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault.go",
+              "title": "pkg/obsidian/vault.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/note.go",
+              "title": "pkg/obsidian/note.go"
+            }
+          ],
+          "technology": "Go; local filesystem",
+          "kind": "library",
+          "depth": 1
+        },
+        {
+          "id": "project.actions.discovery",
+          "parent": "project.actions",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "1o2qbr9"
+          ],
+          "outEdges": [
+            "1p1r35l"
+          ],
+          "title": "Read, search and output workflows",
+          "modelRef": "project.actions.discovery",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Prints note contents and optional linked mentions, lists directory entries, searches note names or content, and chooses interactive fuzzy selection versus text/JSON output with optional pagination."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/actions/search_content.go",
+              "pkg/actions/print.go",
+              "pkg/actions/search.go"
+            ],
+            "entrypoints": [
+              "SearchNotesContentWithOptions",
+              "PrintNote",
+              "SearchNotes",
+              "ListEntries"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search_content.go",
+              "title": "pkg/actions/search_content.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/print.go",
+              "title": "pkg/actions/print.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/actions/search.go",
+              "title": "pkg/actions/search.go"
+            }
+          ],
+          "technology": "NoteManager; FuzzyFinderManager; JSON/stdout",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vault.registry",
+          "parent": "project.vault",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "7dgxxp"
+          ],
+          "outEdges": [
+            "y4s87j"
+          ],
+          "title": "Vault/default registry and platform location",
+          "modelRef": "project.vault.registry",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Resolves absolute vault paths directly or names through Obsidian JSON; lists/adds/removes registered vaults; persists default vault/open mode; locates native, Flatpak, Snap and WSL configuration and translates Windows mount paths."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/vault_registry.go",
+              "pkg/obsidian/vault_default_name.go",
+              "pkg/config/obsidian_path.go"
+            ],
+            "state": "CLI configuration JSON and Obsidian vault registry JSON are separate persistent stores; registry removal also clears a matching CLI default.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault_registry.go",
+              "title": "pkg/obsidian/vault_registry.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/vault_default_name.go",
+              "title": "pkg/obsidian/vault_default_name.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/config/obsidian_path.go",
+              "title": "pkg/config/obsidian_path.go"
+            }
+          ],
+          "technology": "JSON; OS configuration dirs; WSL cmd.exe",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.interaction",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "1p1r35l"
+          ],
+          "outEdges": [
+            "1stncqh",
+            "lwuaga"
+          ],
+          "title": "Terminal selection and external opening",
+          "modelRef": "project.interaction",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Adapts go-fuzzyfinder, constructs URL-escaped obsidian URIs and asks the OS to open them, or runs EDITOR (vim fallback) with argument splitting, recognized wait flags and inherited terminal streams."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pkg/obsidian/fuzzyfinder.go",
+              "pkg/obsidian/uri.go",
+              "pkg/obsidian/utils.go"
+            ],
+            "entrypoints": [
+              "FuzzyFinder.Find",
+              "Uri.Construct",
+              "Uri.Execute",
+              "OpenInEditor"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/fuzzyfinder.go",
+              "title": "pkg/obsidian/fuzzyfinder.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/uri.go",
+              "title": "pkg/obsidian/uri.go"
+            },
+            {
+              "url": "https://github.com/dzackgarza/notesmd-cli/blob/9e940ac310b5efd28b7a180ad6dc9b7c441f56e0/pkg/obsidian/utils.go",
+              "title": "pkg/obsidian/utils.go"
+            }
+          ],
+          "technology": "fuzzyfinder; open-golang; exec.Command",
+          "kind": "subsystem"
+        },
+        {
+          "id": "windows",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "y4s87j"
+          ],
+          "outEdges": [],
+          "title": "Windows configuration discovery",
+          "modelRef": "windows",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "In WSL, cmd.exe provides Windows APPDATA so the adapter can locate the Windows Obsidian registry."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "cmd.exe /c echo %APPDATA%",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "desktop",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1stncqh"
+          ],
+          "outEdges": [],
+          "title": "Obsidian desktop and OS URL handler",
+          "modelRef": "desktop",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Receives obsidian:// open URIs through the platform URL opener. Direct note writes do not require this process."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "open-golang OS command",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "editor",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "lwuaga"
+          ],
+          "outEdges": [],
+          "title": "Configured text editor",
+          "modelRef": "editor",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Runs the selected EDITOR executable with inherited standard streams and waits for process completion."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "exec.Command argv",
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "wl9Tw3oonKYdzjOSgDnoPxSANKNYWhWxfYTi2tmLKlc"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "notesmd-cli",
+  "title": "NotesMD CLI architecture",
+  "metadata": {
+    "description": "Source-derived semantic architecture at 9e940ac310b5efd28b7a180ad6dc9b7c441f56e0"
+  }
+}
